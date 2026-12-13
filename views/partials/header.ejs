@@ -12,11 +12,22 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title><%= typeof titulo !== 'undefined' ? titulo + ' · ' : '' %>RestoGest</title>
+  <%# Las pantallas internas no deben aparecer en Google. %>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#14584a">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,600;9..144,650&display=swap">
   <link rel="stylesheet" href="/css/estilos.css">
 </head>
 <body>
+<a class="saltar sin-imprimir" href="#contenido">Saltar al contenido</a>
 <header class="barra">
-  <a class="marca" href="/dashboard">RestoGest</a>
+  <a class="marca" href="/dashboard">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#fff"/><circle cx="16" cy="16" r="9" fill="none" stroke="#14584a" stroke-width="2"/><path d="M16 11v10M12.5 11v4a3.5 3.5 0 0 0 7 0v-4" fill="none" stroke="#14584a" stroke-width="1.6" stroke-linecap="round"/></svg>
+    RestoGest
+  </a>
   <nav aria-label="Principal">
     <% enlaces.forEach(([href, texto]) => { %>
       <a href="<%= href %>" <%- ruta === href || ruta.startsWith(href + '/') ? 'aria-current="page"' : '' %>><%= texto %></a>
@@ -29,6 +40,6 @@
     </form>
   <% } %>
 </header>
-<main class="contenedor">
+<main class="contenedor" id="contenido">
 <% if (ok) { %><p class="aviso aviso-ok" role="status"><%= ok %></p><% } %>
 <% if (err) { %><p class="aviso aviso-error" role="alert"><%= err %></p><% } %>
