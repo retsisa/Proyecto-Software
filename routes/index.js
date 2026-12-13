@@ -17,7 +17,8 @@ const router = express.Router();
 const ADMIN = 'administrador';
 
 // Acceso
-router.get('/', (req, res) => res.redirect('/dashboard'));
+// Portada pública (la ve Google). Si ya hay sesión, va directo al panel.
+router.get('/', (req, res) => (req.cookies.token ? res.redirect('/dashboard') : res.render('inicio')));
 router.get('/login', auth.mostrarLogin);
 router.post('/login', wrap(auth.login));
 router.post('/logout', auth.logout);
