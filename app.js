@@ -21,6 +21,8 @@ app.set('trust proxy', 1);
 
 // Ayudantes disponibles en todas las vistas.
 const ZONA = process.env.TZ_NEGOCIO || 'America/La_Paz';
+// Dirección pública del sitio (para canonical y sitemap). Ej: https://restogest.onrender.com
+app.locals.baseUrl = (process.env.BASE_URL || '').replace(/\/$/, '');
 app.locals.bs = (n) => 'Bs ' + Number(n).toFixed(2);
 app.locals.hora = (d) =>
   new Date(d).toLocaleTimeString('es-BO', { hour: '2-digit', minute: '2-digit', timeZone: ZONA });
@@ -44,6 +46,28 @@ app.use((req, res, next) => {
   next();
 });
 
+// SEO: solo la portada y el login son públicos; el resto no debe indexarse.
+const PUBLICAS = ['/', '/login', '/robots.txt', '/sitemap.xml', '/salud', '/favicon.svg'];
+app.use((req, res, next) => {
+  if (!PUBLICAS.includes(req.path) && !req.path.startsWith('/css/') && !req.path.startsWith('/js/')) {
+    res.set('X-Robots-Tag', 'noindex, nofollow');
+  }
+  next();
+});
+app.get('/robots.txt', (req, res) => {
+  const base = app.locals.baseUrl;
+  res.type('text/plain').send(
+    'User-agent: *\nAllow: /\nAllow: /login\nDisallow: /dashboard\nDisallow: /mesas\nDisallow: /pedidos\nDisallow: /cocina\nDisallow: /cobro\nDisallow: /menu\nDisallow: /reportes\nDisallow: /usuarios\nDisallow: /comprobante\nDisallow: /api\n' +
+    (base ? `\nSitemap: ${base}/sitemap.xml\n` : '')
+  );
+});
+app.get('/sitemap.xml', (req, res) => {
+  const base = app.locals.baseUrl;
+  if (!base) return res.status(404).end();
+  res.type('application/xml').send(
+    `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>${base}/</loc></url>\n  <url><loc>${base}/login</loc></url>\n</urlset>\n`
+  );
+});
 app.get('/salud', (req, res) => res.json({ estado: 'ok' }));
 app.use('/', routes);
 
