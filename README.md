@@ -60,6 +60,14 @@ Necesitas Node.js 18 o superior y una base de datos PostgreSQL (local o la de Ne
    ```
 6. Entra como administrador, ve a **Usuarios** y crea un mesero, un usuario de cocina y uno de caja.
 
+## Pruebas
+
+```
+node --test --experimental-test-coverage "tests/*.test.js"      # unitarias y de servicios (usa una base de PRUEBA)
+bash tests/cajanegra.sh http://localhost:3000                    # caja negra por HTTP (servidor en marcha)
+bash tests/seguridad.sh http://localhost:3000                    # seguridad por HTTP
+```
+
 ## Subirlo a GitHub
 
 ```

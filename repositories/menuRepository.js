@@ -34,6 +34,11 @@ module.exports = {
     );
   },
 
+  async eliminarPlato(idPlato) {
+    const r = await db.query('DELETE FROM plato WHERE id_plato = $1', [idPlato]);
+    return r.rowCount;
+  },
+
   async cambiarDisponibilidad(idPlato) {
     await db.query('UPDATE plato SET disponible = NOT disponible WHERE id_plato = $1', [idPlato]);
   }

@@ -28,6 +28,18 @@ exports.editarPlato = async (req) => {
   return { ok: 'Plato actualizado' };
 };
 
+exports.eliminarPlato = async (req) => {
+  try {
+    const filas = await MenuRepository.eliminarPlato(Number(req.params.id));
+    if (filas === 0) throw new ErrorNegocio('El plato no existe');
+  } catch (e) {
+    // 23503: el plato ya aparece en pedidos y no se puede borrar sin perder el historial.
+    if (e.code === '23503') throw new ErrorNegocio('No se puede eliminar: el plato ya está en pedidos. Desactívalo para que no se pueda pedir');
+    throw e;
+  }
+  return { ok: 'Plato eliminado' };
+};
+
 exports.cambiarDisponibilidad = async (req) => {
   await MenuRepository.cambiarDisponibilidad(Number(req.params.id));
   return { ok: 'Disponibilidad actualizada' };

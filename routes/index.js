@@ -31,6 +31,7 @@ router.get('/dashboard', panel.ver);
 router.get('/menu', permitir(ADMIN), wrap(menu.ver));
 router.post('/menu/platos', permitir(ADMIN), accion('/menu', menu.crearPlato));
 router.post('/menu/platos/:id/editar', permitir(ADMIN), accion('/menu', menu.editarPlato));
+router.post('/menu/platos/:id/eliminar', permitir(ADMIN), accion('/menu', menu.eliminarPlato));
 router.post('/menu/platos/:id/disponibilidad', permitir(ADMIN), accion('/menu', menu.cambiarDisponibilidad));
 router.post('/menu/categorias', permitir(ADMIN), accion('/menu', menu.crearCategoria));
 

@@ -37,6 +37,9 @@
             <form method="post" action="/menu/platos/<%= p.id_plato %>/disponibilidad">
               <button class="btn btn-claro btn-chico" type="submit"><%= p.disponible ? 'Desactivar' : 'Activar' %></button>
             </form>
+            <form method="post" action="/menu/platos/<%= p.id_plato %>/eliminar" onsubmit="return confirm('¿Eliminar este plato definitivamente?')">
+              <button class="btn btn-peligro btn-chico" type="submit">Eliminar</button>
+            </form>
             <details class="editar">
               <summary class="btn btn-claro btn-chico">Editar</summary>
               <form class="formulario" method="post" action="/menu/platos/<%= p.id_plato %>/editar">
