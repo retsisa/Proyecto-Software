@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RestoGest · Sistema web de pedidos para restaurantes en Bolivia</title>
+  <meta name="description" content="RestoGest conecta al mesero, la cocina y la caja: toma pedidos desde el celular, controla mesas, cobra con efectivo, tarjeta o QR y consulta reportes de ventas.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#14584a">
+  <% if (baseUrl) { %>
+  <link rel="canonical" href="<%= baseUrl %>/">
+  <meta property="og:url" content="<%= baseUrl %>/">
+  <% } %>
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_BO">
+  <meta property="og:site_name" content="RestoGest">
+  <meta property="og:title" content="RestoGest · Sistema web de pedidos para restaurantes">
+  <meta property="og:description" content="Pedidos desde el celular, pantalla de cocina en vivo, cobro con efectivo, tarjeta o QR y reportes de ventas.">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,600;9..144,650&display=swap">
+  <link rel="stylesheet" href="/css/estilos.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "RestoGest",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web",
+    "inLanguage": "es",
+    "description": "Sistema web de gestión de pedidos para restaurantes: mesas, pedidos, cocina, caja y reportes."<% if (baseUrl) { %>,
+    "url": "<%= baseUrl %>/"<% } %>
+  }
+  </script>
+</head>
+<body>
+  <header class="landing-barra">
+    <a class="marca" href="/">RestoGest</a>
+    <a class="btn btn-claro btn-chico" href="/login">Ingresar</a>
+  </header>
+  <main>
+    <section class="landing-hero">
+      <div>
+        <h1>Del pedido en la mesa al cobro en caja, sin papeles perdidos</h1>
+        <p>RestoGest conecta al mesero, la cocina y la caja de tu restaurante. El mesero toma el pedido desde el celular y la cocina lo ve al instante en su pantalla.</p>
+        <a class="btn btn-primario" href="/login">Ingresar al sistema</a>
+      </div>
+    </section>
+
+    <section class="landing-seccion" aria-labelledby="t-roles">
+      <h2 id="t-roles">Una pantalla para cada persona del equipo</h2>
+      <div class="roles">
+        <article class="rol"><h3>Mesero</h3><p>Elige la mesa, suma los platos con notas para cocina y envía el pedido.</p></article>
+        <article class="rol"><h3>Cocina</h3><p>Ve los pedidos del más antiguo al más reciente y marca cuándo están listos.</p></article>
+        <article class="rol"><h3>Caja</h3><p>Cobra en efectivo, con tarjeta o con QR y emite el comprobante.</p></article>
+        <article class="rol"><h3>Administrador</h3><p>Gestiona menú, mesas y usuarios, y consulta las ventas y los platos más vendidos.</p></article>
+      </div>
+    </section>
+
+    <section class="landing-seccion" aria-labelledby="t-flujo">
+      <h2 id="t-flujo">Cada pedido sigue un camino claro</h2>
+      <ol class="flujo">
+        <li>Pendiente</li><li>En preparación</li><li>Listo</li><li>Entregado</li><li>Pagado</li>
+      </ol>
+    </section>
+  </main>
+  <footer class="landing-pie">RestoGest · Sistema de gestión de pedidos para restaurantes.</footer>
+</body>
+</html>
